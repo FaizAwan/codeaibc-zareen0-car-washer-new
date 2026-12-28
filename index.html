@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Washer New — Gaari Ki Safai, Detailing Aur Ceramic Coating</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#eef6fb;color:#10222e;line-height:1.6}
+header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 12px #0001;z-index:9}
+.logo{font-size:23px;font-weight:900;color:#0a6ebd}.logo span{color:#00b4a2}nav a{margin-left:16px;color:#333;text-decoration:none;font-weight:700}
+.hero{background:linear-gradient(120deg,#04263f,#0a6ebd 60%,#00b4a2);color:#fff;padding:64px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15}.hero p{margin:16px 0;font-size:18px}.hero img{width:100%;height:320px;object-fit:cover;border-radius:18px}
+.btn{background:#00b4a2;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:800;cursor:pointer;display:inline-block;text-decoration:none;margin:4px 4px 4px 0}
+.btn.blue{background:#0a6ebd}.btn.light{background:#fff;color:#0a6ebd}.btn.green{background:#12936a}
+section{padding:52px 5%}.wrap{max-width:1150px;margin:auto}h2{font-size:32px;color:#0a6ebd;text-align:center}h3{color:#0a6ebd}
+.sub{text-align:center;color:#5b7282;margin:8px 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #0001}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:16px}.card p{color:#526a78;font-size:14px}
+.price{font-size:24px;font-weight:900;color:#0a6ebd}.sample{display:inline-block;background:#c0392b;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:800;vertical-align:middle}
+.box{background:#fff;border-radius:16px;padding:22px;box-shadow:0 5px 18px #0001}.warn{background:#fff3cd;border:1px solid #e6c85a;border-radius:12px;padding:14px;margin:16px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c4dcea;border-radius:9px;margin:6px 0 12px;font-family:inherit}
+label{font-weight:700;font-size:14px}.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:#fff;border:2px solid #0a6ebd;color:#0a6ebd;padding:10px 20px;border-radius:30px;font-weight:800;cursor:pointer}.tab.on{background:#0a6ebd;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.gal img{width:100%;height:180px;object-fit:cover;border-radius:14px}
+#cartBar{background:#04263f;color:#fff;padding:14px 5%;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+footer{background:#04263f;color:#cfe8f5;text-align:center;padding:32px 5%}
+@media(max-width:760px){.hero{grid-template-columns:1fr}nav{display:none}.hero img{height:230px}}
+</style></head><body>
+<header><div class="logo">Car Washer <span>New</span> 🚗💦</div><nav><a href="#packages">Wash Packages</a><a href="#detailing">Detailing</a><a href="#membership">Membership</a><a href="#booking">Booking</a></nav></header>
+<div class="hero"><div><h1>Car Washer New — gaari chamke nayi jaisi, safai aur detailing ek jagah</h1><p>Foam wash, interior safai, polish aur ceramic coating — aap ki gaari ke size ke hisab se package choose karein, booking karein, aur gaari showroom jaisi chamkayein.</p><a class="btn light" href="#packages">Packages Dekhein</a><a class="btn" href="#booking">Booking Karein</a></div>
+<img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="Gaari ki safai" onerror="this.src='https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=900&q=80'"></div>
+<div id="cartBar"><span id="cartText"></span><button class="btn" onclick="checkoutSample()">Booking Confirm Karein (Sample)</button></div>
+
+<section id="packages"><div class="wrap"><h2>Wash Packages — Gaari Ke Size Ke Hisab Se <span class="sample">SAMPLE PRICES</span></h2><p class="sub">Apni gaari ka size choose karein, qeematein khud badal jayengi.</p>
+<div class="tabs"><button class="tab on" onclick="setSize('small',this)">🚙 Choti Gaari (Mehran, Alto, WagonR)</button><button class="tab" onclick="setSize('sedan',this)">🚗 Sedan (Corolla, Civic, City)</button><button class="tab" onclick="setSize('suv',this)">🛻 SUV / Jeep (Fortuner, Prado)</button></div>
+<div class="grid" id="pkgGrid"></div></div></section>
+
+<section id="detailing" style="background:#dff0f9"><div class="wrap"><h2>Detailing Services</h2><p class="sub">Gehri safai aur paint ki hifazat — qeematein <span class="sample">SAMPLE</span> hain, gaari dekh kar confirm hongi.</p><div class="grid" id="detGrid"></div></div></section>
+<section id="membership"><div class="wrap"><h2>Membership — Mahina Bhar Safai <span class="sample">SAMPLE</span></h2><p class="sub">Roz gaari chalane walon ke liye — har haftay safai, kam qeemat mein.</p><div class="grid" id="memGrid"></div></div></section>
+
+<section style="background:#dff0f9"><div class="wrap"><h2>Gallery — Chamkti Gaariyan</h2><p class="sub">Wash aur detailing ke baad ki jhalak.</p><div class="gal" id="galGrid"></div></div></section>
+
+<section id="booking"><div class="wrap"><h2>Booking Form</h2><p class="sub">Time choose karein, line mein khara hona nahi parega — ye sample form hai, data kahin send nahi hota.</p>
+<div class="box" style="max-width:640px;margin:auto"><label>Naam</label><input id="bName" placeholder="Aap ka naam">
+<label>Mobile Number</label><input id="bMob" placeholder="03XX-XXXXXXX">
+<label>Gaari (misal Corolla 2020)</label><input id="bCar" placeholder="Gaari ka naam aur model">
+<label>Package</label><select id="bPkg"><option>Basic Wash</option><option>Foam Wash + Interior</option><option>Full Detailing</option><option>Ceramic Coating</option><option>Membership</option></select>
+<label>Date</label><input type="date" id="bDate"><label>Time</label><select id="bTime"><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option></select>
+<button class="btn blue" onclick="booking()">Booking Karein (Sample)</button>
+<button class="btn green" onclick="waSample()">WhatsApp Par Booking</button>
+<p id="bMsg" style="color:#12936a;font-weight:700;margin-top:10px"></p></div></div></section>
+<footer><p><b>Car Washer New</b> — gaari chamke nayi jaisi, safai aur detailing ek jagah.</p><p>Sample website — prices SAMPLE hain, asal qeemat gaari dekh kar confirm hogi.</p></footer>
+<script>
+const sizes={small:{label:'Choti Gaari',basic:600,foam:1000,full:4500},sedan:{label:'Sedan',basic:800,foam:1300,full:6000},suv:{label:'SUV / Jeep',basic:1100,foam:1800,full:8000}};
+let cur='small';
+function img(id,w){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w||700}&q=80`}
+const FALL=img('photo-1520340356584-f9917d1eea6f');
+function renderPkgs(){const s=sizes[cur];const pkgs=[
+['Basic Wash',s.basic,'photo-1520340356584-f9917d1eea6f',['Bahari foam wash','Tyre polish','Sheeshay saaf']],
+['Foam Wash + Interior',s.foam,'photo-1607860108855-64acf2078ed9',['Snow foam wash','Andar vacuum aur dashboard polish','Mat aur seat safai']],
+['Full Detailing',s.full,'photo-1605559424843-9e4c228bf1c2',['Compound polish','Interior deep clean','Engine bay safai','Wax coating']]];
+ document.getElementById('pkgGrid').innerHTML=pkgs.map((p,i)=>`<div class="card"><img src="${img(p[2])}" onerror="this.src='${FALL}'"><div><h3>${p[0]}</h3><p>${s.label} ke liye</p><div class="price">Rs ${p[1].toLocaleString()} <span class="sample">SAMPLE</span></div><ul style="margin:10px 0 14px 18px">${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn blue" onclick="addCart('${p[0]} (${s.label})',${p[1]})">Add to Cart</button></div></div>`).join('');}
+function setSize(k,btn){cur=k;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');renderPkgs()}
+renderPkgs();
+const det=[
+['Ceramic Coating',35000,'photo-1605559424843-9e4c228bf1c2','Paint par sakht hifazati parat — chamak zyada dair, pani aur mitti kam chipakti hai.'],
+['Interior Detailing',6000,'photo-1503736334956-4c8f8e92946d','Seat, carpet aur roof ki gehri safai, badboo khatam.'],
+['Engine Bay Cleaning',2500,'photo-1486262715619-67b85e0b08d3','Engine ki mehfooz safai — pehle sensitive hisson ko cover kiya jata hai.'],
+['Paint Correction / Compound',12000,'photo-1613214149922-f1809c99b414','Halki kharashen aur dull paint ko polish se naya jaisa karna.'],
+['Headlight Restoration',3000,'photo-1493238792000-8113da705763','Peeli/dhundli headlight saaf karke roshni behtar karna.'],
+['Underbody Wash',1500,'photo-1449965408869-eaa3f722e40d','Gaari ke neeche ki mitti aur keechar pressure se saaf — zang se hifazat.']];
+document.getElementById('detGrid').innerHTML=det.map(d=>`<div class="card"><img src="${img(d[2])}" onerror="this.src='${FALL}'"><div><h3>${d[0]}</h3><div class="price">Rs ${d[1].toLocaleString()} <span class="sample">SAMPLE</span></div><p>${d[3]}</p><button class="btn" style="margin-top:10px" onclick="addCart('${d[0]}',${d[1]})">Add to Cart</button></div></div>`).join('');
+const mem=[['Silver Membership',3000,['Mahine mein 4 basic wash','Har wash par tyre polish free']],['Gold Membership',5500,['Mahine mein 8 foam wash','1 interior clean free','Booking par pehle number']],['Platinum Membership',9000,['Unlimited basic wash','2 full detailing free','Ghar se pick & drop (sample)']]];
+document.getElementById('memGrid').innerHTML=mem.map(m=>`<div class="card"><div><h3>${m[0]}</h3><div class="price">Rs ${m[1].toLocaleString()} <span class="sample">SAMPLE</span></div><p>per month</p><ul style="margin:10px 0 14px 18px">${m[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn blue" onclick="addCart('${m[0]}',${m[1]})">Add to Cart</button></div></div>`).join('');
+document.getElementById('galGrid').innerHTML=['photo-1520340356584-f9917d1eea6f','photo-1605559424843-9e4c228bf1c2','photo-1503376780353-7e6692767b70','photo-1552519507-da3b142c6e3d','photo-1583121274602-3e2820c69888','photo-1494976388531-d1058494cdd8'].map(id=>`<img src="${img(id,600)}" onerror="this.src='${img('photo-1520340356584-f9917d1eea6f',600)}'">`).join('');
+let cart=[];
+function addCart(name,price){cart.push({name,price});const total=cart.reduce((a,p)=>a+p.price,0);const bar=document.getElementById('cartBar');bar.style.display='flex';document.getElementById('cartText').textContent=`🛒 Cart: ${cart.length} item(s) — Total Rs ${total.toLocaleString()} (SAMPLE)`;bar.scrollIntoView({behavior:'smooth'})}
+function checkoutSample(){alert('Ye SAMPLE website hai — asal booking/payment yahan nahi hoti. Booking form bharein ya shop par aayein.')}
+function booking(){const n=document.getElementById('bName').value.trim();document.getElementById('bMsg').textContent=n?`Shukriya ${n}! Ye SAMPLE booking hai — asal shop call karke time confirm karegi.`:'Pehle apna naam likhein.'}
+function waSample(){alert('Ye SAMPLE website hai — asal WhatsApp number yahan nahi diya gaya. Asal shop apna number yahan lagayegi.')}
+</script></body></html>
